@@ -1,325 +1,336 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>برای تو ❤️</title>
+<meta name="theme-color" content="#090e18">
+<title>برای سیندرلا...</title>
 
 <style>
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(
-    ellipse at 50% 38%,
-    #dff4ff 0%,
-    #b9e3f8 48%,
-    #91c9eb 100%
-  );
-  color: #35566d;
-  font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #202b3d, #090e18 75%);
+    font-family: Tahoma, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #eee2d5;
 }
 
-.glow {
-  position: fixed;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  background: #ffffff;
-  filter: blur(100px);
-  opacity: .4;
-  pointer-events: none;
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(#ffffff55 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .3;
 }
 
-.stage {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.container {
+    width: 90%;
+    max-width: 430px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
-.hint, .stage-label {
-  color: #456b85;
-  text-align: center;
+.subtitle {
+    color: #a7aab8;
+    font-size: 13px;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
 }
 
-.stage-label {
-  margin-bottom: 25px;
-  font-size: 15px;
-}
+/* پاکت نامه */
 
 .envelope {
-  position: relative;
-  width: min(320px, 85vw);
-  height: 210px;
-  cursor: pointer;
-  transition: transform .5s;
-  perspective: 1000px;
-}
-
-.envelope:hover {
-  transform: translateY(-5px);
+    width: 280px;
+    height: 185px;
+    margin: auto;
+    position: relative;
+    background: #b7a18d;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 15px 50px #0008;
+    perspective: 1000px;
+    isolation: isolate;
+    z-index: 2;
 }
 
 .envelope-body {
-  position: absolute;
-  inset: 0;
-  background: #f7c8d8;
-  border-radius: 8px;
-  box-shadow: 0 15px 35px #477b9e44;
-  z-index: 2;
+    position: absolute;
+    inset: 0;
+    background: #b7a18d;
+    border-radius: 5px;
+    z-index: 2;
 }
 
-.envelope-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #f8d7e2, #edabc5);
-  clip-path: polygon(0 0, 100% 0, 50% 65%);
-  border-radius: 8px;
-}
-
-.envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #e99fbd;
-  clip-path: polygon(0 0, 100% 0, 50% 55%);
-  transform-origin: top;
-  transition: transform .8s ease;
-  z-index: 4;
-}
-
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope-heart {
-  position: absolute;
-  top: 75px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  font-size: 35px;
-  transition: opacity .3s;
-}
-
-.envelope.open .envelope-heart {
-  opacity: 0;
-}
+/* کاغذ نامه */
 
 .paper {
-  position: fixed;
-  z-index: 8;
-  width: min(90vw, 520px);
-  height: min(72vh, 620px);
-  overflow-y: auto;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -40%) scale(.7);
-  opacity: 0;
-  visibility: hidden;
-  background: #fffafc;
-  border-radius: 15px;
-  padding: 35px 25px;
-  box-shadow: 0 15px 50px #477b9e44;
-  transition: all .8s ease;
-  scrollbar-width: thin;
-  scrollbar-color: #e9b4c9 transparent;
+    position: fixed;
+    width: 92vw;
+    max-width: 700px;
+    height: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #eee2d1;
+    color: #554943;
+    overflow: hidden;
+    border-radius: 8px;
+    z-index: 3;
+    transition: height 1s ease;
+    pointer-events: none;
+    box-shadow: 0 15px 50px #0006;
 }
 
-.paper.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
+.envelope.open .paper {
+    height: 92dvh;
+    overflow-y: auto;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transition-delay: .35s;
 }
 
-.paper-content {
-  color: #58404b;
-  font-size: 15px;
-  line-height: 2.4;
-  white-space: pre-line;
-  text-align: right;
+/* در پاکت */
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #d0b9a2;
+    transform-origin: top center;
+    transition: transform .7s ease, z-index .1s .35s;
+    z-index: 5;
+    backface-visibility: hidden;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* قلب پاکت */
+
+.heart {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #754d55;
+    font-size: 27px;
+    z-index: 6;
+    transition: opacity .3s;
+}
+
+.envelope.open .heart {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* متن نامه */
+
+.letter {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 25px 65px;
+    text-align: right;
+    line-height: 2.5;
+    font-size: 14px;
+}
+
+.letter h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #865e64;
+    font-size: 22px;
+}
+
+.letter p {
+    margin-bottom: 24px;
 }
 
 .signature {
-  margin-top: 25px;
-  text-align: center;
-  color: #d66b9a;
-  font-size: 17px;
-  font-weight: bold;
+    text-align: center;
+    margin-top: 35px;
+    padding-bottom: 30px;
+    color: #986d75;
+    font-size: 17px;
+    font-weight: bold;
 }
 
-.scroll-hint {
-  position: fixed;
-  z-index: 15;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  background: #ffffffdd;
-  color: #477b9e;
-  padding: 11px 25px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  box-shadow: 0 5px 20px #477b9e33;
-  opacity: 0;
-  visibility: hidden;
-  transition: .4s;
-  pointer-events: none;
-  white-space: nowrap;
+/* نوشته های پایین */
+
+.hint {
+    margin-top: 35px;
+    font-size: 13px;
+    color: #b3a5a5;
+    animation: pulse 2s infinite;
 }
 
-.scroll-hint.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  z-index: 1;
-  pointer-events: none;
-  animation: floatUp linear forwards;
-  opacity: .7;
-}
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: .8;
-  }
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+@keyframes pulse {
+    50% { opacity: .4; }
 }
 
 .footer {
-  position: fixed;
-  bottom: 12px;
-  color: #527b96;
-  font-size: 11px;
-  opacity: .8;
+    margin-top: 40px;
+    font-size: 11px;
+    color: #687080;
 }
+
+/* موبایل */
+
+@media(max-width: 480px) {
+    .paper {
+        width: 94vw;
+    }
+
+    .letter {
+        padding: 35px 22px 60px;
+        font-size: 14px;
+        line-height: 2.5;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="glow"></div>
+<div class="stars"></div>
 
-<main class="stage">
-  <div class="stage-label">یه نامه برای تو دارم... 💌</div>
+<div class="container">
 
-  <div class="envelope" id="envelope">
-    <div class="envelope-body"></div>
-    <div class="envelope-flap"></div>
-    <div class="envelope-heart">❤️</div>
-  </div>
+    <div class="subtitle">
+        SOME WORDS FROM MY HEART
+    </div>
 
-  <div class="hint">برای باز کردن نامه لمس کن 💗</div>
-</main>
+    <div class="envelope" id="envelope" onclick="openLetter()">
 
-<div class="paper" id="paper">
-  <div class="paper-content">
-سلام دورت بگردم
+        <div class="envelope-body"></div>
 
-امروز هر چی گشتم پیدات نکردم حتی تا رستوران هم رفتم منتهی توی … دیر گفتی منم دیر رسیدم
+        <div class="paper" id="paper">
 
-واقعاً ببخشید
-تا فهمیدم بدو بدو از مغازه اومدم.
+            <div class="letter">
 
-خودمم خیلیییی ناراحت شدم از اینکه فرصت داشتم ولی نشد ببینمت.
+                <h2>سلام عزیزم ❤️</h2>
 
-عزیز دلم لطفاً قبلش به من بگو من قبل تو اونجا باشم
-و
-می‌ترسم از اینکه اینترنتا دوباره قطع شه هر وقت تونستی بهم زنگ بزن.
+                <p>
+                سلام عزیزم<br>
+                خوبی دورت بگردم؟
+                </p>
 
-(عزیزم هر شب ویدئو مسیج هاتو می‌بینم، خواستم بهت بگم که هر روز خوشگل‌تر از دیروز می‌شی)
+                <p>
+                ببخشید اگه باعث ناراحتیت شدم ، خودت میدونی که چقدر دوستت دارم و ناراحتیه تو منم ناراحت میکنه
+                </p>
 
-الهی دور سرت بگردم❤️
-  </div>
+                <p>
+                بهت بگم که صبح که خواب بودم پیامت رو ندیدم و تا اینکه چشامو باز کردم و چشم به نوتیف خورد کلی خوشحال شدم تا اینکه خوندمش
+                قبلش بگم که دقیقا انتظار همچین ادبی رو ازت داشتم و این موضوع باعث شد از شناختم به تو مطمئن تر شم (نه اینکه بد باشه اتفاقا خیلی با ادب نوشتی عزیز دلم)
+                دروغ چرا ناراحت شدم ولی بعید بدونم این چیزا باعث بشه حتی یه ذره از حسم بهت کمتر بشه با این حال من دوست دارم حتی اگه تو روم وایسی و تو چشمام نگاه کنی و همینا رو بگی
+                </p>
 
-  <div class="signature">
-    برای سیندرلای رویاهای من✨
-  </div>
+                <p>
+                من دوستت دارم هر چند که فراتر از دوست داشتنه و این خود عشقه از تلگرام بیرون نمیام قبل خواب، بعد خواب و حتی تو خوابم نمیتونم ولت کنم
+                </p>
+
+                <p>
+                شاید عاشق یه ادم اشتباهی شدم، فدای اشتباهمم🫠
+                </p>
+
+                <p>
+                من ۲ بار بهت نزدیک شدم و تو هر دوبارم بهم یه چیز رو گفتی که راستم میگی کی دلش نمیخواد با اونی که دوستش داره هر شب حرف بزنه ، صداشو بشنوه، بغلش کنه و…
+                ولی به قدری دوستت دارم که این چیزا به چشمم نمیاد من حاضرم منتظرت بمونم.
+                </p>
+
+                <p>
+                نه قبل تو و نه الان من با کسی تو رابطه نبودم نه اینکه نشه نمی‌تونم، چون من اونجور ادمی نیستم
+                من به کسی که دوستش دارم حتی اگه چیزی نباشه نمیتونم به اصطلاح خیانت کنم چون طاقت دیدن ناراحتیش رو ندارم
+                </p>
+
+                <p>
+                و برسیم به موضوع اصلی، ببین اون چیزی که فکر میکنی نیست از دور اونجوری دیده میشه ولی اصلا اونطوری نیست. بهت راستشو میگم و تو هم به کسی نگو
+                من سر اینکه بهم زنگ زدی و برنداشتم خیلییییییی ناراحت بودم طوری که هیچ وقتتت نمیتونی درکش کنی من سر همون اون قدری مست شدم که کنترلم دست خودم نبود و اون عکسارو تو حالتی گذاشتم که خودم نمیدونستم و اگه بری سراغش میفهمی که من اونارو گذاشتم زیاد نموند چون دوستم وقتی دستشویی بودم پاکش کرد فکر کنم اون بیشتر از نیم ساعت نموند
+                و من خودم فردا اون روز دوستم بهم گفت و فهمیدم که چه غلطی کردم و استرس داشتم که لو رفته یا نه که…
+                و اینکه من به خود بابامم گفتم که دوستش دارم و متاسفانه بابام برای اولین بار گوشیمو چک کرد و هاید گالریمو دید و تمام
+                </p>
+
+                <p>
+                حال منم مثل تو خوب نیست، با این کاری که کردم بزرگترین قمار زندگیمو با آبروم کردم. با گذشت همه اینا ازت ممنونم که باعث لحظات خوبم شدی.
+                </p>
+
+                <p>
+                اره سیندرلا هم تویی، من از اولش به تو اون لقبو دادم و دلیلشم بمونه😁 اگه خواستی میتونم عوضش کنم؟
+                </p>
+
+                <p>
+                من هر شب منتظر کوچکترین واکنشتم ، باز هر طور راحتی و هر وقت خواستی میتونی بهم پیام بدی.یا زنگ بزنی مهم هم نیست دلیل خاصی داشته باشی و اینو بدون که من بعد تو دنبال یکی دیگه نمیرم.
+                فقط دو تا خواهش ازت دارم اولی اینکه منو ببخشی به خاطر تک تک لحظه هایی که ناراحتت کردم و دوم اینکه لطفا لطفااا حداقل دوستیمون سر جاش بمونه، چون این موضوع بزرگترین ترس منه.
+                </p>
+
+                <p>
+                من ازت خداحافظی نکردم چون این پایان رو دوست ندارم. (هر وقت خواستی من هستم)
+                </p>
+
+                <p>
+                حالا نوبت تو عه به سوالم جواب بدی🙃
+                اون کش برای توعه؟یا نه؟
+                </p>
+
+                <p>
+                مواظب خودت باش❤️
+                </p>
+
+                <div class="signature">
+                    دوستت ندارم ، عاشقتم❤️
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="flap"></div>
+        <div class="heart">♥</div>
+
+    </div>
+
+    <div class="hint" id="hint">
+        نامه رو لمس کن...
+    </div>
+
+    <div class="footer">
+        SOME FEELINGS NEVER FADE.
+    </div>
+
 </div>
-
-<div class="scroll-hint" id="scrollHint">
-  اسکرول کن! 💙
-</div>
-
-<div class="footer">Made with love ❤️</div>
-
-<audio id="music" src="music.mp3" loop></audio>
 
 <script>
-const envelope = document.getElementById("envelope");
-const paper = document.getElementById("paper");
-const music = document.getElementById("music");
-const scrollHint = document.getElementById("scrollHint");
+function openLetter() {
 
-let opened = false;
+    const envelope = document.getElementById("envelope");
+    const hint = document.getElementById("hint");
 
-envelope.addEventListener("click", () => {
-  if (opened) return;
+    envelope.classList.toggle("open");
 
-  opened = true;
-
-  envelope.classList.add("open");
-
-  music.play().catch(() => {});
-
-  setTimeout(() => {
-    paper.classList.add("show");
-    scrollHint.classList.add("show");
-
-    setTimeout(() => {
-      scrollHint.classList.remove("show");
-    }, 5000);
-
-  }, 700);
-});
-
-// Floating hearts
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-
-  const hearts = ["❤️", "💗", "💕", "💖", "💙"];
-  heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random() * 18) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 10000);
+    hint.innerText = envelope.classList.contains("open")
+        ? "برای خواندن نامه اسکرول کن..."
+        : "نامه رو لمس کن...";
 }
-
-setInterval(createHeart, 700);
 </script>
 
 </body>
